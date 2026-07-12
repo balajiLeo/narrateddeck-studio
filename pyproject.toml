@@ -24,7 +24,7 @@ dependencies = [
 
 [project.optional-dependencies]
 tts = [
-    "chatterbox-tts==0.1.4",
+    "chatterbox-tts==0.1.7",
     "kokoro==0.9.4",
     "faster-whisper==1.1.0",
 ]
