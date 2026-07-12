@@ -1,0 +1,7 @@
+{
+  "name": "narrateddeck-studio",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Monorepo root. Frontend lives in apps/web; backend in src/narrateddeck.",
+  "workspaces": ["apps/web"]
+}

@@ -1,0 +1,24 @@
+name: Windows PowerPoint regression
+
+# Runs ONLY on the documented self-hosted Windows runner that has Microsoft
+# PowerPoint installed (see docs/testing/windows-runner.md). COM tests are
+# never faked on hosted runners.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 5 * * 1"
+
+jobs:
+  com-regression:
+    runs-on: [self-hosted, windows, powerpoint]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -e ".[dev,windows]" && pip install espeakng-loader
+      - name: PowerPoint COM + slideshow regression
+        env: { PYTHONPATH: "src;." }
+        run: pytest tests -m com --junitxml=com-results.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: com-test-results, path: com-results.xml }

@@ -1,0 +1,20 @@
+{
+  "chatterbox": {
+    "method": "huggingface",
+    "repo": "ResembleAI/chatterbox",
+    "revision": "1b475dffa71fb191391126df4394a1e9ba396fea",
+    "size_mb": 3200
+  },
+  "kokoro": {
+    "method": "huggingface",
+    "repo": "hexgrad/Kokoro-82M",
+    "revision": "main",
+    "size_mb": 330
+  },
+  "openvoice": {
+    "method": "huggingface",
+    "repo": "myshell-ai/OpenVoiceV2",
+    "revision": "main",
+    "size_mb": 1200
+  }
+}

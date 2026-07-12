@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/main.tsx","./src/components/ErrorBox.tsx","./src/components/ExportStep.tsx","./src/components/ImportStep.tsx","./src/components/ReviewStep.tsx","./src/components/SystemCheck.tsx","./src/components/VoiceStep.tsx","./src/lib/api.ts","./src/lib/store.ts"],"version":"5.7.2"}
