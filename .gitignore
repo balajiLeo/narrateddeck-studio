@@ -18,3 +18,5 @@ installer/Output/
 *.tsbuildinfo
 *.wav
 *.log
+*.wav
+*.tsbuildinfo
