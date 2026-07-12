@@ -13,5 +13,3 @@ tests/fixtures/generated/
 playwright-report/
 installer/Output/
 *.egg-info/
-*.wav
-*.tsbuildinfo

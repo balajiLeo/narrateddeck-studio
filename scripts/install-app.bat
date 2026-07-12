@@ -10,6 +10,39 @@ set "LOG=%DATA%\install-log.txt"
 mkdir "%DATA%" 2>nul
 echo === NarratedDeck Studio install %date% %time% === > "%LOG%"
 
+echo Checking prerequisites (installed automatically if missing)...
+echo [0/4] prerequisites >> "%LOG%"
+where python >nul 2>&1 || py -3 -c "print(1)" >nul 2>&1 || (
+  echo   installing Python via winget >> "%LOG%"
+  winget install -e --id Python.Python.3.12 --scope user --silent --accept-source-agreements --accept-package-agreements >> "%LOG%" 2>&1
+)
+where node >nul 2>&1 || (
+  echo   installing Node.js LTS via winget >> "%LOG%"
+  winget install -e --id OpenJS.NodeJS.LTS --silent --accept-source-agreements --accept-package-agreements >> "%LOG%" 2>&1
+)
+where ffmpeg >nul 2>&1 || (
+  echo   installing FFmpeg via winget >> "%LOG%"
+  winget install -e --id Gyan.FFmpeg --silent --accept-source-agreements --accept-package-agreements >> "%LOG%" 2>&1
+)
+rem Refresh PATH additions made by winget for this session
+set "PATH=%PATH%;%LOCALAPPDATA%\Programs\Python\Python312;%LOCALAPPDATA%\Programs\Python\Python312\Scripts;%ProgramFiles%\nodejs"
+
+echo Building the user interface (first run only)...
+if not exist "%SRC%\apps\web\dist\index.html" (
+  echo [0.5/4] building web UI >> "%LOG%"
+  robocopy "%SRC%\apps\web" "%DATA%\build\web" /MIR /NFL /NDL /NJH /NJS /XD node_modules dist tests >> "%LOG%" 2>&1
+  cd /d "%DATA%\build\web"
+  call npm install --no-audit --no-fund >> "%LOG%" 2>&1
+  call npm run build >> "%LOG%" 2>&1
+  robocopy "%DATA%\build\web\dist" "%SRC%\apps\web\dist" /MIR /NFL /NDL /NJH /NJS >> "%LOG%" 2>&1
+  cd /d "%~dp0"
+)
+if not exist "%SRC%\apps\web\dist\index.html" (
+  echo UI BUILD FAILED - see %LOG%
+  pause
+  exit /b 1
+)
+
 echo Copying application files... >> "%LOG%"
 robocopy "%SRC%" "%APPDIR%" /MIR /NFL /NDL /NJH /NJS ^
   /XD node_modules .git __pycache__ .mypy_cache generated probe-out ^
