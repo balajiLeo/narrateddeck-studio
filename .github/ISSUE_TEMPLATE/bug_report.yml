@@ -1,0 +1,17 @@
+name: Bug report
+description: Something is broken
+body:
+  - type: input
+    id: diagnostic
+    attributes:
+      label: Diagnostic ID
+      description: Shown in the in-app error box (e.g. NDS-4003 / a1b2c3d4e5f6)
+  - type: textarea
+    id: what
+    attributes: { label: What happened? }
+    validations: { required: true }
+  - type: textarea
+    id: system
+    attributes:
+      label: System Check output
+      description: Paste from the System Check screen or scripts/diagnose.ps1 (contains no private content)
