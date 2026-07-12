@@ -26,7 +26,7 @@ jobs:
           pytest tests/unit tests/integration tests/regression -m "not com"
           --cov=narrateddeck.domain --cov=narrateddeck.application
           --cov-report=xml --junitxml=test-results.xml
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with: { name: backend-test-results, path: "test-results.xml" }
 
@@ -45,7 +45,7 @@ jobs:
       - name: Build
         run: npm run build
         working-directory: apps/web
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: web-dist, path: apps/web/dist }
 
   e2e:
@@ -73,7 +73,7 @@ jobs:
           NDS_E2E_DECK: ${{ github.workspace }}/tests/fixtures/generated/02_multi_notes.pptx
           NDS_E2E_OUT: /tmp
         run: npx playwright test
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with: { name: playwright-report, path: apps/web/playwright-report }
 
