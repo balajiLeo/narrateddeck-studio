@@ -29,7 +29,7 @@ tts = [
     "faster-whisper==1.1.0",
 ]
 windows = [
-    "pywin32==308",
+    "pywin32==312",
     "pywebview==5.3.2",
 ]
 dev = [
