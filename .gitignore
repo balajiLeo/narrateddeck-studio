@@ -13,3 +13,8 @@ tests/fixtures/generated/
 playwright-report/
 installer/Output/
 *.egg-info/
+.pytest_cache/
+.ruff_cache/
+*.tsbuildinfo
+*.wav
+*.log

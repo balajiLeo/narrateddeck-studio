@@ -12,9 +12,9 @@ echo === GitHub export %date% %time% === > "%LOG%"
 
 echo [1/3] copying project to %DEST% >> "%LOG%"
 robocopy "%SRC%" "%DEST%" /E /NFL /NDL /NJH /NJS ^
-  /XD node_modules .git __pycache__ .mypy_cache generated probe-out dist ^
-  /XF *.log launch-log-copy.txt update-log.txt engine-install-log.txt github-export-log.txt ^
-     probe*.py probe*.bat debug_espeak.* copy_log.bat stop_server.bat dev-launch-windows.bat >> "%LOG%" 2>&1
+  /XD node_modules .git __pycache__ .mypy_cache .pytest_cache .ruff_cache generated probe-out dist ^
+  /XF *.log *.wav *.tsbuildinfo .coverage* launch-log-copy.txt update-log.txt engine-install-log.txt github-export-log.txt ^
+     probe*.py probe*.bat debug_espeak.* debug-espeak.* copy_log.bat stop_server.bat dev-launch-windows.bat >> "%LOG%" 2>&1
 
 echo [2/3] initializing git >> "%LOG%"
 cd /d "%DEST%"
